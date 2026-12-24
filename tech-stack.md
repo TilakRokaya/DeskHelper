@@ -7,7 +7,7 @@ Phases match `project-scope.md`.
 
 | Phase | Introduced |
 |---|---|
-| 1. Project setup | TypeScript, React + Vite, Tailwind CSS + shadcn/ui, Express, PostgreSQL (Docker Compose), Prisma schema and seed script, Argon2 (for the seeded admin's password), Zod, Vitest |
+| 1. Project setup | TypeScript, React + Vite, Tailwind CSS + shadcn/ui, Express, PostgreSQL (installed locally), Prisma schema and seed script, Argon2 (for the seeded admin's password), Zod, Vitest |
 | 2. Authentication | `express-session` with `connect-pg-simple`, CSRF protection, TanStack Query, Playwright |
 | 3. User management | Role-checking middleware in Express |
 | 4. Ticket CRUD | TanStack Table |
@@ -28,7 +28,7 @@ Phases match `project-scope.md`.
 
 ## Database
 - PostgreSQL
-- Prisma for typed queries and migrations
+- Prisma 8 for typed queries and migrations
 - Prisma seed script creates the first admin, with the email and password read from environment variables
 
 ## Authentication
@@ -68,7 +68,7 @@ Chosen over AWS and Fly.io as the simplest way to run a small Docker app with Po
 - One Docker image, run as two services: web (API and built frontend) and worker (background jobs)
 - Railway PostgreSQL, with daily backups and a tested restore
 - Secrets in Railway environment variables, never in the repository
-- Docker Compose for local development
+- PostgreSQL installed locally for development
 
 ## Not needed for the MVP
 Redis, microservices, Kubernetes, vector database

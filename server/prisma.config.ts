@@ -1,0 +1,15 @@
+import { existsSync } from 'node:fs'
+import { defineConfig as ormConfig } from '@prisma/orm-postgres/config'
+import { definePrismaConfig } from 'prisma/config'
+
+// The Prisma CLI does not read .env by itself
+if (existsSync('.env')) process.loadEnvFile('.env')
+
+export default definePrismaConfig({
+  orm: ormConfig({
+    contract: './src/prisma/contract.prisma',
+    db: {
+      connection: process.env.DATABASE_URL!,
+    },
+  }),
+})

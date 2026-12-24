@@ -19,4 +19,6 @@ bun run build      # type check, then build the client
 bun run start      # run the API only, on http://localhost:3000
 ```
 
-In development, Vite forwards `/api` requests to the server. To change the server's port, copy `server/.env.example` to `server/.env`, and update the proxy in `client/vite.config.ts` to match.
+Before the first run, copy `server/.env.example` to `server/.env` and set `DATABASE_URL` to your PostgreSQL `helpdesk` database. The server does not start without it. Then run `bunx prisma db init` in `server` once, to prepare the empty database for Prisma. `bun run db:verify` checks the result.
+
+In development, Vite forwards `/api` requests to the server. To change the server's port, set `PORT` in `server/.env` and update the proxy in `client/vite.config.ts` to match.
