@@ -1,0 +1,79 @@
+# Tech Stack
+
+TypeScript throughout, in Bun workspaces (`client`, `server`, `shared`). Bun is the package manager only. Sized for under 200 support emails a day.
+
+## Stack by phase
+Phases match `project-scope.md`.
+
+| Phase | Introduced |
+|---|---|
+| 1. Project setup | TypeScript, React + Vite, Tailwind CSS + shadcn/ui, Express, PostgreSQL (Docker Compose), Prisma schema and seed script, Argon2 (for the seeded admin's password), Zod, Vitest |
+| 2. Authentication | `express-session` with `connect-pg-simple`, CSRF protection, TanStack Query, Playwright |
+| 3. User management | Role-checking middleware in Express |
+| 4. Ticket CRUD | TanStack Table |
+| 5. AI features | Claude API (`@anthropic-ai/sdk`), pg-boss and the worker process |
+| 6. Email integration | Mailgun: inbound route, sending API, delivery webhooks |
+| 7. Dashboard | Prisma aggregate queries; shadcn/ui cards and charts |
+| 8. Polish and deployment | Production Docker image, Railway |
+
+## Frontend
+- React + Vite
+- Tailwind CSS + shadcn/ui
+- TanStack Query (data loading) and TanStack Table (filtering, sorting)
+
+## Backend
+- Node.js + Express 5; Node runs the TypeScript directly, with no build step
+- Zod to validate API input, webhooks and AI output
+- pg-boss for background jobs (AI processing, sending email) with retries; uses PostgreSQL, so no Redis
+
+## Database
+- PostgreSQL
+- Prisma for typed queries and migrations
+- Prisma seed script creates the first admin, with the email and password read from environment variables
+
+## Authentication
+- Database sessions: `express-session` with `connect-pg-simple`, stored in PostgreSQL
+- Session ID in an `httpOnly`, `secure`, `sameSite` cookie, with CSRF protection
+- Passwords hashed with Argon2
+- Roles: Admin and Agent
+- Disabling a user deletes their sessions, so access ends immediately
+
+## Email: Mailgun
+Chosen over SendGrid because inbound routes, signed webhooks and reply-text extraction suit a helpdesk. Keep it behind a small email interface so the provider can be swapped.
+
+- **Receiving:** Mailgun inbound route calls an Express webhook; verify the signature, save the email, then queue the work
+- **Duplicates:** ignore emails whose `Message-ID` is already stored
+- **Threading:** match replies using the `In-Reply-To` and `References` headers
+- **Sending:** Mailgun API, with those headers set so replies stay in the customer's thread
+- **Delivery:** track bounces and failures through Mailgun webhooks
+
+Requirements:
+- A domain you own, such as `support@yourcompany.com`, with SPF, DKIM, DMARC and MX records. Use a subdomain if the main domain already receives email.
+- Replies are sent from that domain, not from an `@gmail.com` address
+- An existing Gmail inbox can stay in use by auto-forwarding it to the Mailgun address
+
+## AI
+- Claude API with the official TypeScript SDK (`@anthropic-ai/sdk`)
+- Structured output: category, priority, summary, draft reply, confidence
+- Model name kept in configuration; start with `claude-opus-5-6`, then test cheaper models on real emails
+- Knowledge base sent in the prompt; no vector database for the MVP
+
+## Testing
+- Vitest for logic and API tests
+- Playwright for browser tests
+
+## Deployment: Docker + Railway
+Chosen over AWS and Fly.io as the simplest way to run a small Docker app with PostgreSQL. Docker keeps a later move to another provider straightforward.
+
+- One Docker image, run as two services: web (API and built frontend) and worker (background jobs)
+- Railway PostgreSQL, with daily backups and a tested restore
+- Secrets in Railway environment variables, never in the repository
+- Docker Compose for local development
+
+## Not needed for the MVP
+Redis, microservices, Kubernetes, vector database
+
+## Check before building
+- Mailgun plan: inbound routes, sending limits and current price
+- Railway: current price and backup options
+- Claude Opus 5.6 requires 30-day data retention by Anthropic; confirm this is acceptable for customer emails
