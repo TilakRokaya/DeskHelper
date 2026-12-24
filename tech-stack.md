@@ -28,7 +28,7 @@ Phases match `project-scope.md`.
 
 ## Database
 - PostgreSQL
-- Prisma 8 for typed queries and migrations
+- Prisma 7 for typed queries and migrations
 - Prisma seed script creates the first admin, with the email and password read from environment variables
 
 ## Authentication

@@ -2,6 +2,7 @@ node_modules
 dist
 *.log
 *.tsbuildinfo
+server/src/prisma/generated
 
 .env
 .env.*

@@ -20,7 +20,7 @@ const server = app.listen(port, (error) => {
 
 function shutdown() {
   server.close(async () => {
-    await db.close()
+    await db.$disconnect()
   })
 }
 process.on('SIGTERM', shutdown)

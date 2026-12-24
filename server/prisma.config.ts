@@ -1,15 +1,16 @@
 import { existsSync } from 'node:fs'
-import { defineConfig as ormConfig } from '@prisma/orm-postgres/config'
-import { definePrismaConfig } from 'prisma/config'
+import { defineConfig } from 'prisma/config'
 
 // The Prisma CLI does not read .env by itself
 if (existsSync('.env')) process.loadEnvFile('.env')
 
-export default definePrismaConfig({
-  orm: ormConfig({
-    contract: './src/prisma/contract.prisma',
-    db: {
-      connection: process.env.DATABASE_URL!,
-    },
-  }),
+export default defineConfig({
+  schema: 'src/prisma/schema.prisma',
+  migrations: {
+    path: 'src/prisma/migrations',
+  },
+  datasource: {
+    // Not env(): `prisma generate` must work without a DATABASE_URL
+    url: process.env.DATABASE_URL!,
+  },
 })

@@ -1,0 +1,14 @@
+generator client {
+  provider            = "prisma-client"
+  output              = "./generated"
+  runtime             = "nodejs"
+  moduleFormat        = "esm"
+  // Node runs the generated .ts files directly, so imports need the extension
+  importFileExtension = "ts"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// Data models go here. After a change, run `bun run db:migrate --name <name>`.

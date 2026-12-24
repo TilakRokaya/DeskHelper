@@ -1,8 +1,0 @@
-// use prisma-8
-
-capabilities {
-  +postgres18
-  +postgresDriver
-}
-
-// Data models go here. After a change, run `bun run db:emit`.
