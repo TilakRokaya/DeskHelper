@@ -10,7 +10,7 @@ export function AppLayout() {
 
   return (
     <>
-      <Navbar userName={session.user.name} />
+      <Navbar userName={session.user.name} isAdmin={session.user.role === 'ADMIN'} />
       <main className="mx-auto max-w-5xl px-4 py-8">
         <Outlet />
       </main>

@@ -3,7 +3,7 @@ import { Link } from 'react-router'
 import { Button } from '@/components/ui/button'
 import { authClient } from '@/lib/auth-client'
 
-export function Navbar({ userName }: { userName: string }) {
+export function Navbar({ userName, isAdmin }: { userName: string; isAdmin: boolean }) {
   const [isSigningOut, setIsSigningOut] = useState(false)
   const [failed, setFailed] = useState(false)
 
@@ -24,9 +24,16 @@ export function Navbar({ userName }: { userName: string }) {
   return (
     <header className="border-b">
       <nav className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-4 px-4">
-        <Link to="/" className="font-semibold">
-          Helpdesk
-        </Link>
+        <div className="flex items-center gap-6">
+          <Link to="/" className="font-semibold">
+            Helpdesk
+          </Link>
+          {isAdmin && (
+            <Link to="/user" className="text-sm hover:underline">
+              Users
+            </Link>
+          )}
+        </div>
         <div className="flex min-w-0 items-center gap-3">
           {failed && (
             <p role="alert" className="text-sm text-destructive">

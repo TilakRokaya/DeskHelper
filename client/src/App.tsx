@@ -1,9 +1,11 @@
 import { useState } from 'react'
 import { Navigate, Route, Routes } from 'react-router'
+import { AdminRoute } from '@/components/admin-route'
 import { AppLayout } from '@/components/app-layout'
 import { authClient } from '@/lib/auth-client'
 import { HomePage } from '@/pages/home'
 import { LoginPage } from '@/pages/login'
+import { UserPage } from '@/pages/user'
 
 function App() {
   const { isPending } = authClient.useSession()
@@ -19,6 +21,9 @@ function App() {
       <Route path="/login" element={<LoginPage />} />
       <Route element={<AppLayout />}>
         <Route index element={<HomePage />} />
+        <Route element={<AdminRoute />}>
+          <Route path="user" element={<UserPage />} />
+        </Route>
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
