@@ -8,7 +8,7 @@ Phases match `project-scope.md`.
 | Phase | Introduced |
 |---|---|
 | 1. Project setup | TypeScript, React + Vite, Tailwind CSS + shadcn/ui, React Router, Express, PostgreSQL (installed locally), Prisma schema and seed script, Zod, Vitest |
-| 2. Authentication | Better Auth (email and password), TanStack Query, Playwright |
+| 2. Authentication | Better Auth (email and password), React Hook Form, TanStack Query, Playwright |
 | 3. User management | Role-checking middleware in Express |
 | 4. Ticket CRUD | TanStack Table |
 | 5. AI features | Claude API (`@anthropic-ai/sdk`), pg-boss and the worker process |
@@ -20,6 +20,7 @@ Phases match `project-scope.md`.
 - React + Vite
 - Tailwind CSS + shadcn/ui
 - React Router for client-side routing
+- React Hook Form for forms, with Zod for validation
 - TanStack Query (data loading) and TanStack Table (filtering, sorting)
 
 ## Backend
