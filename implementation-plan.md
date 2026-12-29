@@ -42,7 +42,7 @@ These run alongside the early phases. DNS and account approval can involve waiti
 - [ ] 1.4 Add linting, formatting and Vitest
 
 
-- [ ] 1.5 React + Vite app with Tailwind, shadcn/ui and routing
+- [x] 1.5 React + Vite app with Tailwind, shadcn/ui and routing
 
 
 
@@ -55,7 +55,7 @@ These run alongside the early phases. DNS and account approval can involve waiti
 - [ ] 2.2 Login, logout and "current user" endpoints (provided by Better Auth under `/api/auth`); disabled users cannot log in
 - [ ] 2.3 Secure cookies, CSRF protection and login rate limiting
 - [x] 2.4 `requireAuth` middleware on every API route except login, `/health` and, later, webhooks
-- [ ] 2.5 Login page, protected routes and app layout, with TanStack Query
+- [ ] 2.5 Login page, protected routes and app layout, with TanStack Query (all done except TanStack Query, to be added with the first page that loads data)
 - [ ] 2.6 Set up Playwright; test login, logout and redirect when signed out
 
 **Done when:** the seeded admin can sign in and out, and signed-out requests are refused by both the app and the API.

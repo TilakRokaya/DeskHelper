@@ -1,25 +1,28 @@
-import { useEffect, useState } from "react";
-import type { HealthResponse } from "shared";
+import { useState } from 'react'
+import { Navigate, Route, Routes } from 'react-router'
+import { AppLayout } from '@/components/app-layout'
+import { authClient } from '@/lib/auth-client'
+import { HomePage } from '@/pages/home'
+import { LoginPage } from '@/pages/login'
 
 function App() {
-  const [status, setStatus] = useState("checking...");
+  const { isPending } = authClient.useSession()
+  const [sessionChecked, setSessionChecked] = useState(false)
 
-  useEffect(() => {
-    fetch("/api/health")
-      .then((res) => {
-        if (!res.ok) throw new Error(`Health check failed: ${res.status}`);
-        return res.json() as Promise<HealthResponse>;
-      })
-      .then((health) => setStatus(health.status))
-      .catch(() => setStatus("not reachable"));
-  }, []);
+  // While signed out, isPending turns true again on every refetch (such as window focus).
+  // Only wait for the first check, or the login form would unmount and lose what was typed
+  if (!isPending && !sessionChecked) setSessionChecked(true)
+  if (!sessionChecked) return null
 
   return (
-    <div>
-      <h1>HelpDesk</h1>
-      <p>Server status: {status}</p>
-    </div>
-  );
+    <Routes>
+      <Route path="/login" element={<LoginPage />} />
+      <Route element={<AppLayout />}>
+        <Route index element={<HomePage />} />
+      </Route>
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
+  )
 }
 
-export default App;
+export default App

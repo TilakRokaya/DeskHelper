@@ -19,6 +19,6 @@ bun run build      # type check, then build the client
 bun run start      # run the API only, on http://localhost:3000
 ```
 
-Before the first run, copy `server/.env.example` to `server/.env` and set `DATABASE_URL` to your PostgreSQL `helpdesk` database. The server does not start without it. `bun install` generates the Prisma client; `bun run db:generate` in `server` does it again. Once the project has migrations, `bun run db:deploy` in `server` applies them.
+Before the first run, copy `server/.env.example` to `server/.env` and set `DATABASE_URL` to your PostgreSQL `helpdesk` database, `BETTER_AUTH_SECRET`, `SEED_ADMIN_EMAIL` and `SEED_ADMIN_PASSWORD`. The server does not start without a database connection. `bun install` generates the Prisma client; `bun run db:generate` in `server` does it again. Then, in `server`, run `bun run db:deploy` to create the tables and `bun run db:seed` to create the admin. Sign in at http://localhost:5173 with that email and password; there is no public sign-up.
 
 In development, Vite forwards `/api` requests to the server. To change the server's port, set `PORT` in `server/.env` and update the proxy in `client/vite.config.ts` to match.
