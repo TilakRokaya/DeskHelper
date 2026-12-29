@@ -38,6 +38,7 @@ Phases match `project-scope.md`.
 - Database sessions, stored in PostgreSQL through the Prisma adapter
 - Session ID in an `httpOnly`, `secure`, `sameSite` cookie, with Better Auth's origin checks for CSRF protection
 - Passwords hashed with scrypt (Better Auth's default)
+- Sign-in attempts limited per client address (Better Auth's rate limiter); the address comes from the connection, or from the header named in `TRUSTED_IP_HEADER` behind a proxy
 - Roles: Admin and Agent
 - Disabling a user deletes their sessions, so access ends immediately
 

@@ -3,6 +3,7 @@ import cors from 'cors'
 import express, { type Response } from 'express'
 import type { MeResponse } from 'shared'
 import { auth } from './auth.ts'
+import { setClientIp } from './middleware/client-ip.ts'
 import { requireAuth, type AuthLocals } from './middleware/require-auth.ts'
 import { checkDatabase, db } from './prisma/db.ts'
 
@@ -10,6 +11,9 @@ const app = express()
 const port = process.env.PORT ?? 3000
 
 app.use(cors({ origin: process.env.CLIENT_ORIGIN ?? 'http://localhost:5173', credentials: true }))
+
+// Must stay above everything that uses Better Auth, which reads the address this sets
+app.use(setClientIp)
 
 // Must stay above any body parser such as express.json(), which would consume the request first
 app.all('/api/auth/{*any}', toNodeHandler(auth))

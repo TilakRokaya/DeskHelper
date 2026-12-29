@@ -178,7 +178,7 @@ The webhooks need a public address. Until Phase 8, use a secure tunnel to the lo
 
 **Docker and deployment**
 - [ ] 8.7 One production Docker image that runs as either web or worker
-- [ ] 8.8 Deploy web, worker and PostgreSQL to Railway; run migrations on deploy; point the Mailgun webhooks at it
+- [ ] 8.8 Deploy web, worker and PostgreSQL to Railway; run migrations on deploy; point the Mailgun webhooks at it. Set `TRUSTED_IP_HEADER=x-real-ip` and check that a faked `X-Real-IP` does not get around the login rate limit
 - [ ] 8.9 Daily backups on, and one restore actually tested
 - [ ] 8.10 External uptime check on `/health`, and a worker heartbeat
 

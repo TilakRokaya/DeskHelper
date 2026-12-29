@@ -1,5 +1,6 @@
 import { betterAuth } from 'better-auth'
 import { prismaAdapter } from 'better-auth/adapters/prisma'
+import { CLIENT_IP_HEADER } from './middleware/client-ip.ts'
 import { db } from './prisma/db.ts'
 import { Role } from './prisma/generated/enums.ts'
 
@@ -8,6 +9,8 @@ export const auth = betterAuth({
   database: prismaAdapter(db, { provider: 'postgresql' }),
   trustedOrigins: [process.env.CLIENT_ORIGIN ?? 'http://localhost:5173'],
   emailAndPassword: { enabled: true, disableSignUp: true },
+  // Set by setClientIp. The default, X-Forwarded-For, can be faked to get around the login rate limit
+  advanced: { ipAddress: { ipAddressHeaders: [CLIENT_IP_HEADER] } },
   user: {
     additionalFields: {
       // input: false stops users from setting their own role through the auth API
