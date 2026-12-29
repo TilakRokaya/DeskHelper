@@ -56,7 +56,7 @@ These run alongside the early phases. DNS and account approval can involve waiti
 - [ ] 2.3 Secure cookies, CSRF protection and login rate limiting
 - [x] 2.4 `requireAuth` middleware on every API route except login, `/health` and, later, webhooks
 - [ ] 2.5 Login page, protected routes and app layout, with TanStack Query (all done except TanStack Query, to be added with the first page that loads data)
-- [ ] 2.6 Set up Playwright; test login, logout and redirect when signed out
+- [x] 2.6 Set up Playwright; test login, logout and redirect when signed out
 
 **Done when:** the seeded admin can sign in and out, and signed-out requests are refused by both the app and the API.
 

@@ -9,6 +9,8 @@ export const auth = betterAuth({
   database: prismaAdapter(db, { provider: 'postgresql' }),
   trustedOrigins: [process.env.CLIENT_ORIGIN ?? 'http://localhost:5173'],
   emailAndPassword: { enabled: true, disableSignUp: true },
+  // Production only: development and browser tests sign in often. `bun run start` sets NODE_ENV
+  rateLimit: { enabled: process.env.NODE_ENV === 'production' },
   // Set by setClientIp. The default, X-Forwarded-For, can be faked to get around the login rate limit
   advanced: { ipAddress: { ipAddressHeaders: [CLIENT_IP_HEADER] } },
   user: {

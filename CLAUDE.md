@@ -37,11 +37,11 @@ bun run start       # API only; does not serve the built client
 
 For one workspace: `bun run --filter server typecheck`. To add a dependency, run `bun add <package>` inside that workspace's folder, not at the root.
 
-There is no test runner yet. Vitest and Playwright are planned.
+**Always use the `playwright-test-writer` agent to write, change or fix end-to-end tests.** When the user asks for one, start that agent with the Agent tool instead of writing the test yourself; no further permission is needed. Its file, `.claude/agents/playwright-test-writer.md`, holds the testing instructions. Vitest, for logic and API tests, is planned.
 
 ## Architecture
 
-Bun workspaces: `client` (React + Vite), `server` (Express) and `shared` (types used by both, imported as `shared`).
+Bun workspaces: `client` (React + Vite), `server` (Express), `shared` (types used by both, imported as `shared`) and `e2e` (Playwright).
 
 - **Bun is only the package manager and script runner; Node.js (24.12+) runs the server.** Do not use Bun runtime APIs such as `Bun.serve`.
 - **Node runs the server's `.ts` files directly, with no build step.** In `server` and `shared`, relative imports need the `.ts` extension, type-only imports need `import type`, and non-erasable syntax (enums, parameter properties, namespaces) is not allowed. `shared` exports its TypeScript source, so the same limits apply there.

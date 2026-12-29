@@ -64,7 +64,7 @@ Requirements:
 
 ## Testing
 - Vitest for logic and API tests
-- Playwright for browser tests
+- Playwright for browser tests (Chromium), against a separate `helpdesk_test` database
 
 ## Deployment: Docker + Railway
 Chosen over AWS and Fly.io as the simplest way to run a small Docker app with PostgreSQL. Docker keeps a later move to another provider straightforward.
