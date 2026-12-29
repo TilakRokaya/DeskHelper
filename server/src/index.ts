@@ -22,8 +22,8 @@ app.get('/api/health', (_req, res) => {
 app.use('/api', requireAuth)
 
 app.get('/api/me', (_req, res: Response<MeResponse, AuthLocals>) => {
-  const { id, name, email } = res.locals.user
-  res.json({ user: { id, name, email } })
+  const { id, name, email, role } = res.locals.user
+  res.json({ user: { id, name, email, role } })
 })
 
 console.log(`Connected to database "${await checkDatabase()}"`)

@@ -8,6 +8,7 @@ export default defineConfig({
   schema: 'src/prisma/schema.prisma',
   migrations: {
     path: 'src/prisma/migrations',
+    seed: 'node src/prisma/seed.ts',
   },
   datasource: {
     // Not env(): `prisma generate` must work without a DATABASE_URL

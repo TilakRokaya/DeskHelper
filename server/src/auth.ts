@@ -1,10 +1,17 @@
 import { betterAuth } from 'better-auth'
 import { prismaAdapter } from 'better-auth/adapters/prisma'
 import { db } from './prisma/db.ts'
+import { Role } from './prisma/generated/enums.ts'
 
 // BETTER_AUTH_SECRET and BETTER_AUTH_URL are read from the environment
 export const auth = betterAuth({
   database: prismaAdapter(db, { provider: 'postgresql' }),
   trustedOrigins: [process.env.CLIENT_ORIGIN ?? 'http://localhost:5173'],
   emailAndPassword: { enabled: true, disableSignUp: true },
+  user: {
+    additionalFields: {
+      // input: false stops users from setting their own role through the auth API
+      role: { type: Object.values(Role), defaultValue: Role.AGENT, input: false },
+    },
+  },
 })
