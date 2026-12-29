@@ -51,10 +51,10 @@ These run alongside the early phases. DNS and account approval can involve waiti
 
 ## Phase 2: Authentication
 
-- [ ] 2.1 Session table and database sessions
-- [ ] 2.2 Login, logout and "current user" endpoints; disabled users cannot log in
+- [x] 2.1 Session table and database sessions (Better Auth)
+- [ ] 2.2 Login, logout and "current user" endpoints (provided by Better Auth under `/api/auth`); disabled users cannot log in
 - [ ] 2.3 Secure cookies, CSRF protection and login rate limiting
-- [ ] 2.4 `requireAuth` middleware on every API route except login, `/health` and, later, webhooks
+- [x] 2.4 `requireAuth` middleware on every API route except login, `/health` and, later, webhooks
 - [ ] 2.5 Login page, protected routes and app layout, with TanStack Query
 - [ ] 2.6 Set up Playwright; test login, logout and redirect when signed out
 

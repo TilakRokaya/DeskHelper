@@ -7,8 +7,8 @@ Phases match `project-scope.md`.
 
 | Phase | Introduced |
 |---|---|
-| 1. Project setup | TypeScript, React + Vite, Tailwind CSS + shadcn/ui, Express, PostgreSQL (installed locally), Prisma schema and seed script, Argon2 (for the seeded admin's password), Zod, Vitest |
-| 2. Authentication | `express-session` with `connect-pg-simple`, CSRF protection, TanStack Query, Playwright |
+| 1. Project setup | TypeScript, React + Vite, Tailwind CSS + shadcn/ui, Express, PostgreSQL (installed locally), Prisma schema and seed script, Zod, Vitest |
+| 2. Authentication | Better Auth (email and password), TanStack Query, Playwright |
 | 3. User management | Role-checking middleware in Express |
 | 4. Ticket CRUD | TanStack Table |
 | 5. AI features | Claude API (`@anthropic-ai/sdk`), pg-boss and the worker process |
@@ -32,9 +32,10 @@ Phases match `project-scope.md`.
 - Prisma seed script creates the first admin, with the email and password read from environment variables
 
 ## Authentication
-- Database sessions: `express-session` with `connect-pg-simple`, stored in PostgreSQL
-- Session ID in an `httpOnly`, `secure`, `sameSite` cookie, with CSRF protection
-- Passwords hashed with Argon2
+- Better Auth with email and password; public sign-up is disabled
+- Database sessions, stored in PostgreSQL through the Prisma adapter
+- Session ID in an `httpOnly`, `secure`, `sameSite` cookie, with Better Auth's origin checks for CSRF protection
+- Passwords hashed with scrypt (Better Auth's default)
 - Roles: Admin and Agent
 - Disabling a user deletes their sessions, so access ends immediately
 
