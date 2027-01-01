@@ -23,7 +23,7 @@ export function Navbar({ userName, isAdmin }: { userName: string; isAdmin: boole
 
   return (
     <header className="border-b">
-      <nav className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-4 px-4">
+      <nav className=" flex h-14  items-center justify-between gap-4 px-6">
         <div className="flex items-center gap-6">
           <Link to="/" className="font-semibold">
             Helpdesk
